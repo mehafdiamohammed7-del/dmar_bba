@@ -55,3 +55,19 @@ shopHooks.viewItem = function (data) {
     }
   });
 };
+// Quand un visiteur ajoute un produit au panier : envoie l'événement add_to_cart
+shopHooks.addToCart = function (data) {
+  var item = versItem(data.product);
+  item.item_variant = data.size;
+  item.price = data.unitPrice;
+  item.quantity = data.quantity;
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "add_to_cart",
+    ecommerce: {
+      currency: "EUR",
+      value: data.value,
+      items: [item]
+    }
+  });
+};
