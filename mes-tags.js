@@ -133,3 +133,12 @@ shopHooks.purchase = function (data) {
     }
   });
 };
+// Quand un visiteur tape un code promo dans le panier : envoie coupon_applied
+// avec le code tapé (coupon_code) et s'il est valide ou non (coupon_valid)
+shopHooks.couponApplied = function (data) {
+  dataLayer.push({
+    event: "coupon_applied",
+    coupon_code: data.coupon,
+    coupon_valid: data.valid ? "oui" : "non"
+  });
+};
