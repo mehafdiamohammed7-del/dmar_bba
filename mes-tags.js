@@ -30,4 +30,28 @@ shopHooks.viewItem = function (data) {
 /* ---------- À VOUS : écrivez vos crochets ci-dessous ---------- */
 
 /* 1. Le dictionnaire : vocabulaire de la boutique → vocabulaire GA4 */
+// Petite fonction qui met un produit au format attendu par Google Analytics
+function versItem(x) {
+  return {
+    item_id: x.sku,
+    item_name: x.name,
+    item_brand: x.brand,
+    item_category: x.category,
+    item_variant: x.size,
+    price: x.price,
+    quantity: x.quantity || 1
+  };
+}
 
+// Quand un visiteur ouvre une fiche produit : envoie l'événement view_item
+shopHooks.viewItem = function (data) {
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "view_item",
+    ecommerce: {
+      currency: "EUR",
+      value: data.product.price,
+      items: [versItem(data.product)]
+    }
+  });
+};
